@@ -9,8 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ShiftTrack" />
   <meta name="application-name" content="ShiftTrack" />
-  <link id="pwaAppIcon" rel="icon" type="image/png" href="https://placehold.co/192x192/0f172a/34d399?text=ST" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="192x192" href="https://placehold.co/192x192/0f172a/34d399?text=ST" />
+  <link id="pwaAppIcon" rel="icon" type="image/png" href="./icon.png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="192x192" href="./icon.png" />
+  <link rel="manifest" href="./manifest.json" />
   <title>ShiftTrack — 7-Day Rolling Hours</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1418,7 +1419,7 @@
       lastCloudBackupAt: '',
       devName: 'Tun Lin Khaing',
       devLink: 'https://github.com',
-      devPhotoUrl: 'https://placehold.co/96x96/0f172a/34d399?text=TLK',
+      devPhotoUrl: './icon.png',
       periods40: []
     };
 
@@ -1844,106 +1845,22 @@
       }
     }
 
-    function generatePngAppIconDataUrl(size = 512) {
-      try {
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
-        if (!ctx) return '';
-
-        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-        bgGrad.addColorStop(0, '#0f172a');
-        bgGrad.addColorStop(1, '#064e3b');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, size, size);
-
-        const pad = Math.round(size * 0.25);
-        const boxW = size - pad * 2;
-        const boxH = Math.round(size * 0.46);
-        const boxY = Math.round(size * 0.28);
-        const boxR = Math.round(size * 0.085);
-        ctx.beginPath();
-        ctx.roundRect(pad, boxY, boxW, boxH, boxR);
-        ctx.fillStyle = 'rgba(52, 211, 153, 0.16)';
-        ctx.fill();
-        ctx.lineWidth = Math.max(3, Math.round(size * 0.034));
-        ctx.strokeStyle = '#34d399';
-        ctx.stroke();
-
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#6ee7b7';
-        ctx.beginPath();
-        ctx.moveTo(size * 0.37, size * 0.23);
-        ctx.lineTo(size * 0.37, size * 0.31);
-        ctx.moveTo(size * 0.63, size * 0.23);
-        ctx.lineTo(size * 0.63, size * 0.31);
-        ctx.moveTo(pad, boxY + Math.round(boxH * 0.29));
-        ctx.lineTo(size - pad, boxY + Math.round(boxH * 0.29));
-        ctx.stroke();
-
-        const clkX = size * 0.5;
-        const clkY = size * 0.575;
-        const clkR = size * 0.102;
-        ctx.beginPath();
-        ctx.arc(clkX, clkY, clkR, 0, Math.PI * 2);
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(clkX, clkY - clkR * 0.48);
-        ctx.lineTo(clkX, clkY + clkR * 0.08);
-        ctx.lineTo(clkX + clkR * 0.42, clkY + clkR * 0.32);
-        ctx.stroke();
-
-        return c.toDataURL('image/png');
-      } catch (e) {
-        return '';
-      }
-    }
-
     function setupPwaManifest() {
-      try {
-        const png192 = generatePngAppIconDataUrl(192);
-        const png512 = generatePngAppIconDataUrl(512);
-        const primaryIcon = png512 || png192;
-        if (!primaryIcon) return;
-
-        const fav = document.getElementById('pwaAppIcon');
-        if (fav) {
-          fav.setAttribute('type', 'image/png');
-          fav.setAttribute('href', png192 || primaryIcon);
-        }
-        const apple = document.getElementById('appleTouchIcon');
-        if (apple) {
-          apple.setAttribute('href', primaryIcon);
-        }
-
-        const manifest = {
-          name: 'ShiftTrack — 7-Day Rolling Hours',
-          short_name: 'ShiftTrack',
-          start_url: './',
-          scope: './',
-          display: 'standalone',
-          background_color: '#0f172a',
-          theme_color: '#0f172a',
-          icons: [
-            { src: png192 || primaryIcon, sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: png512 || primaryIcon, sizes: '512x512', type: 'image/png', purpose: 'any' },
-            { src: png512 || primaryIcon, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        const existing = document.querySelector('link[rel="manifest"]');
-        if (existing) existing.remove();
+      const fav = document.getElementById('pwaAppIcon');
+      if (fav) {
+        fav.setAttribute('type', 'image/png');
+        fav.setAttribute('href', './icon.png');
+      }
+      const apple = document.getElementById('appleTouchIcon');
+      if (apple) {
+        apple.setAttribute('href', './icon.png');
+      }
+      if (!document.querySelector('link[rel="manifest"]')) {
         const link = document.createElement('link');
         link.rel = 'manifest';
-        link.href = manifestUrl;
+        link.href = './manifest.json';
         document.head.appendChild(link);
-      } catch (e) {}
+      }
     }
 
     function switchTab(tabName) {
